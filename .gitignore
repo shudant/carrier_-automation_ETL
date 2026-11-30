@@ -167,6 +167,9 @@ venv.bak/
 # Python cache folders
 __pycache__/
 
+#outputs 
+outputs/
+
 # Conda environments
 conda-meta/
 
