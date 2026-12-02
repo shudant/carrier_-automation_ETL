@@ -1,5 +1,7 @@
-"""Delhivery vendor processor package."""
+from src.vendors.delhivery.processor import DelhiveryProcessor
+from src.vendors.delhivery.merger import Merger as DelhiveryMerger
 
-from .processor import DelhiveryProcessor
-
-__all__ = ["DelhiveryProcessor"]
+__all__ = [
+    "DelhiveryProcessor",
+    "DelhiveryMerger"
+]

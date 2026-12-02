@@ -6,170 +6,151 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Data Processing Pipeline</title>
     <style>
-        :root {
-            --navy: #09285c;
-            --blue: #0860d8;
-            --text: #102653;
-            --muted: #52627d;
-            --line: #d9e2f0;
-            --green: #078b4c;
-            --page: #f5f8fd
-        }
-
         * {
             box-sizing: border-box
         }
 
         body {
             margin: 0;
-            font-family: "Segoe UI", Arial, sans-serif;
-            color: var(--text);
-            background: var(--page)
+            background: #f4f7fd;
+            color: #10264d;
+            font-family: Arial, Helvetica, sans-serif
         }
 
         .topbar {
-            min-height: 76px;
-            background: linear-gradient(100deg, #061e49, #0c3471);
+            height: 76px;
+            background: #082957;
             color: #fff;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 0 3.2%;
-            box-shadow: 0 3px 12px #102b5522
+            padding: 0 4%;
+            box-shadow: 0 2px 8px #0002
         }
 
         .brand {
+            font-size: 25px;
+            font-weight: 700;
             display: flex;
-            align-items: center;
             gap: 18px;
-            font-size: 26px;
-            font-weight: 750
+            align-items: center
         }
 
         .brand-icon {
-            font-size: 38px
-        }
-
-        .nav {
-            display: flex;
-            gap: 24px;
-            align-items: center;
-            font-size: 17px;
-            font-weight: 600
+            font-size: 36px
         }
 
         .nav a {
             color: #fff;
-            text-decoration: none
+            text-decoration: none;
+            margin-left: 24px;
+            font-size: 17px
         }
 
         main {
-            max-width: 1500px;
-            margin: 16px auto 40px;
+            max-width: 1450px;
+            margin: 24px auto;
             padding: 0 28px
         }
 
         .hero {
-            min-height: 145px;
+            min-height: 150px;
             border-radius: 18px;
+            padding: 25px 36px;
+            background: linear-gradient(110deg, #dcecff, #eef6ff 62%, #b8d8ff);
             display: flex;
             align-items: center;
-            gap: 32px;
-            padding: 20px 36px;
-            background: radial-gradient(ellipse at 90% 80%, #8dbbff 0 13%, transparent 13.5%), linear-gradient(105deg, #d9eaff, #f4f8ff 55%, #b9d9ff);
-            border: 1px solid #d4e3f8
+            gap: 40px;
+            margin-bottom: 20px
         }
 
         .hero-art {
-            font-size: 75px;
-            color: #0b4d9b
+            font-size: 64px
         }
 
         .hero h1 {
-            margin: 0 0 9px;
-            font-size: 37px;
-            color: #092653
+            font-size: 34px;
+            margin: 0 0 12px
         }
 
         .hero p {
-            margin: 0;
-            font-size: 18px
+            font-size: 19px;
+            margin: 0
         }
 
         .panel {
             background: #fff;
-            border: 1px solid #dce4f0;
-            border-radius: 21px;
-            box-shadow: 0 5px 18px #17345d0b;
-            margin-top: 18px;
-            padding: 23px
+            border: 1px solid #dce4ef;
+            border-radius: 20px;
+            padding: 26px;
+            margin-bottom: 14px;
+            box-shadow: 0 5px 18px #17345c0b
+        }
+
+        .upload-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 22px;
+            align-items: stretch
         }
 
         .section-heading {
+            grid-column: 1/-1;
             display: flex;
-            align-items: center;
             gap: 18px;
-            margin-bottom: 20px
+            align-items: center
         }
 
         .step-num {
-            width: 51px;
-            height: 51px;
-            flex: none;
+            width: 52px;
+            height: 52px;
             border-radius: 50%;
             background: #0860c9;
             color: #fff;
             display: grid;
             place-items: center;
             font-size: 27px;
-            font-weight: 750
+            font-weight: bold;
+            flex-shrink: 0
         }
 
         .section-heading h2 {
-            margin: 0 0 4px;
-            font-size: 27px
+            font-size: 27px;
+            margin: 0 0 7px
         }
 
         .section-heading p {
             margin: 0;
-            color: #253b60;
-            font-size: 16px
+            font-size: 16px;
+            color: #344a6b
         }
 
         .vendor-select {
-            max-width: 420px;
-            margin: 0 0 20px 69px
+            grid-column: 1/-1;
+            max-width: 440px
         }
 
-        .vendor-select label,
-        .upload-card label.master-label {
+        .vendor-select label {
             display: block;
-            font-weight: 700;
+            font-weight: bold;
             margin-bottom: 8px
         }
 
         .vendor-select select {
             width: 100%;
-            padding: 13px 14px;
-            border: 1px solid #cbd7e8;
+            padding: 13px;
+            border: 1px solid #cbd7e6;
             border-radius: 10px;
-            font: inherit;
-            color: var(--text);
+            font-size: 16px;
+            color: #142b50;
             background: #fff
         }
 
-        .upload-layout {
-            display: grid;
-            grid-template-columns: 1fr 1fr 300px;
-            gap: 24px;
-            align-items: center
-        }
-
         .upload-card {
-            border: 1px solid #d5deec;
-            border-radius: 17px;
-            padding: 17px;
-            background: #f8fbff;
+            border: 1px solid #d5dfed;
+            border-radius: 16px;
+            padding: 18px;
+            background: #fbfcff;
             min-width: 0
         }
 
@@ -177,143 +158,152 @@
             display: flex;
             align-items: center;
             gap: 13px;
-            margin-bottom: 15px
+            margin-bottom: 17px
         }
 
         .file-logo {
-            font-size: 29px;
-            font-weight: 800;
+            font-size: 27px;
+            font-weight: bold;
             color: #0860c9;
-            min-width: 55px
+            width: 52px
         }
 
         .file-head h3 {
-            margin: 0 0 3px;
-            font-size: 21px
+            margin: 0 0 5px;
+            font-size: 20px
         }
 
         .file-head p {
             margin: 0;
-            color: #52627d;
+            color: #536781;
             font-size: 14px
         }
 
         .check {
             margin-left: auto;
-            color: #aab6c7;
+            color: #0b9a5b;
             font-size: 24px
         }
 
-        .check.active {
-            color: #08a35b
-        }
-
         .dropzone {
-            border: 2px dashed #b9c8dc;
+            min-height: 105px;
+            border: 2px dashed #b8c8db;
             border-radius: 12px;
-            min-height: 90px;
             display: flex;
             align-items: center;
             justify-content: center;
+            gap: 14px;
             text-align: center;
             cursor: pointer;
-            padding: 12px;
-            background: #fff
+            color: #19365f;
+            padding: 12px
         }
 
-        .dropzone:hover,
         .dropzone.drag {
-            border-color: #1768d5;
-            background: #f1f7ff
+            background: #eaf3ff;
+            border-color: #0860c9
         }
 
         .cloud {
-            font-size: 32px;
-            margin-right: 12px;
-            color: #0b3c83
-        }
-
-        .drop-text {
-            font-size: 15px;
-            line-height: 1.45
+            font-size: 30px;
+            color: #0754a6
         }
 
         .browse {
-            color: #0759c8;
-            font-weight: 700;
-            text-decoration: underline
+            color: #0754b5;
+            text-decoration: underline;
+            font-weight: bold
         }
 
-        .file-name {
-            margin: 8px 0 0;
-            font-size: 13px;
-            color: #087b47;
-            overflow-wrap: anywhere
-        }
-
-        input[type=file] {
+        .upload-card input {
             display: none
         }
 
-        .run-area {
-            border-left: 2px solid #e0e5ef;
-            min-height: 190px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding-left: 20px
+        .file-name {
+            font-size: 13px;
+            color: #078b55;
+            overflow-wrap: anywhere;
+            margin: 10px 0 0
         }
 
-        .run-btn {
-            width: 100%;
-            max-width: 290px;
-            min-height: 72px;
+        .run-area {
+            border-left: 1px solid #d1d9e5;
+            padding: 30px 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center
+        }
+
+        .run-btn,
+        .download-btn {
             border: 0;
             border-radius: 15px;
+            padding: 20px 28px;
+            background: linear-gradient(110deg, #0862d2, #0750b8);
             color: #fff;
-            font-size: 21px;
-            font-weight: 750;
-            background: linear-gradient(100deg, #0864e4, #0751c3);
-            box-shadow: 0 7px 14px #0759c833;
-            cursor: pointer
+            font-size: 22px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 6px 14px #0755bd30
         }
 
         .run-btn:disabled {
-            opacity: .48;
+            opacity: .5;
             cursor: not-allowed
         }
 
         .run-caption {
-            color: #53617a;
-            margin: 12px 0 0;
-            text-align: center
+            color: #536781
+        }
+
+        .message {
+            display: none;
+            margin-top: 18px;
+            padding: 14px 16px;
+            border-radius: 10px;
+            font-size: 14px
+        }
+
+        .message.show {
+            display: block
+        }
+
+        .message.error {
+            background: #fff0f0;
+            color: #a12d2d;
+            border: 1px solid #f0caca
+        }
+
+        .message.info {
+            background: #edf6ff;
+            color: #164d83;
+            border: 1px solid #c9e0fa
         }
 
         .flow-arrow {
             text-align: center;
-            color: #244b85;
-            font-size: 29px;
-            margin: 5px 0
+            font-size: 30px;
+            color: #234c83;
+            margin: 8px
         }
 
         .status-row {
             display: flex;
             align-items: center;
-            gap: 20px;
-            min-height: 88px
+            gap: 22px;
+            min-height: 95px
         }
 
         .status-icon {
-            width: 72px;
-            height: 62px;
+            width: 64px;
+            height: 64px;
             border-radius: 15px;
+            background: #e9f2ff;
             display: grid;
             place-items: center;
-            background: #edf4ff;
-            font-size: 34px;
-            color: #0759c8;
-            flex: none
+            font-size: 35px;
+            color: #0758b7
         }
 
         .status-copy {
@@ -321,42 +311,46 @@
         }
 
         .status-copy h3 {
-            margin: 0 0 4px;
-            font-size: 21px
+            font-size: 21px;
+            margin: 0 0 7px
         }
 
         .status-copy p {
             margin: 0;
-            color: #53617a
+            color: #52647c
         }
 
         .pill {
+            padding: 12px 17px;
             border-radius: 30px;
-            padding: 10px 16px;
-            background: #e9f0ff;
-            color: #0752bd;
-            font-weight: 700;
+            background: #edf2fa;
+            color: #28518b;
+            font-weight: bold;
             white-space: nowrap
         }
 
         .pill.success {
-            background: #def7e7;
-            color: #08733e
+            background: #e2f8eb;
+            color: #087c43
         }
 
         .pill.error {
-            background: #ffebeb;
-            color: #b42318
+            background: #ffe8e8;
+            color: #a12d2d
         }
 
         .spinner {
-            width: 34px;
-            height: 34px;
-            border: 4px solid #d9e8ff;
-            border-top-color: #0862d5;
+            display: none;
+            width: 27px;
+            height: 27px;
+            border: 4px solid #d9e8fa;
+            border-top-color: #0860c9;
             border-radius: 50%;
-            animation: spin .8s linear infinite;
-            display: none
+            animation: spin 1s linear infinite
+        }
+
+        .spinner.show {
+            display: block
         }
 
         @keyframes spin {
@@ -366,22 +360,17 @@
         }
 
         .download-panel {
-            background: linear-gradient(90deg, #e3f8e9, #f2fff5);
-            border-color: #a9e3bd
+            background: #eaf9ef;
+            border-color: #a8e2bd
         }
 
         .download-btn {
-            background: linear-gradient(100deg, #078b4c, #087b43);
-            color: white;
-            border: 0;
-            border-radius: 12px;
-            padding: 16px 22px;
-            font-size: 16px;
-            font-weight: 750;
+            background: #078b4c;
             text-decoration: none;
+            font-size: 17px;
+            padding: 17px 22px;
             opacity: .45;
-            pointer-events: none;
-            white-space: nowrap
+            pointer-events: none
         }
 
         .download-btn.enabled {
@@ -389,69 +378,7 @@
             pointer-events: auto
         }
 
-        .message {
-            margin: 15px 3px 0;
-            padding: 12px 15px;
-            border-radius: 10px;
-            display: none;
-            font-size: 14px;
-            overflow-wrap: anywhere
-        }
-
-        .message.show {
-            display: block
-        }
-
-        .message.error {
-            background: #fff0f0;
-            color: #a32020;
-            border: 1px solid #ffd0d0
-        }
-
-        .message.info {
-            background: #edf5ff;
-            color: #174a8b;
-            border: 1px solid #cfe2ff
-        }
-
-        .message.success {
-            background: #eaf8ef;
-            color: #08733e;
-            border: 1px solid #b8e6c7
-        }
-
-        .master-card {
-            margin: 0 0 18px 69px;
-            max-width: 600px;
-            border: 1px dashed #d1a64b;
-            background: #fffaf0;
-            padding: 14px 16px;
-            border-radius: 12px
-        }
-
-        .master-card p {
-            margin: 0 0 10px;
-            color: #6b5323;
-            font-size: 14px
-        }
-
-        .master-pick {
-            display: inline-block;
-            padding: 9px 13px;
-            border: 1px solid #c9a14b;
-            border-radius: 8px;
-            background: #fff;
-            cursor: pointer;
-            font-weight: 650
-        }
-
-        .master-name {
-            font-size: 13px;
-            color: #087b47;
-            margin-left: 10px
-        }
-
-        @media(max-width:950px) {
+        @media(max-width:900px) {
             .upload-layout {
                 grid-template-columns: 1fr 1fr
             }
@@ -459,47 +386,33 @@
             .run-area {
                 grid-column: 1/-1;
                 border-left: 0;
-                border-top: 1px solid #e0e5ef;
-                padding: 20px 0 0;
-                min-height: auto
+                border-top: 1px solid #ddd
             }
 
-            .hero-art {
-                font-size: 55px
-            }
-
-            .hero h1 {
-                font-size: 30px
+            .vendor-select {
+                grid-column: 1/-1
             }
         }
 
-        @media(max-width:650px) {
+        @media(max-width:620px) {
             main {
                 padding: 0 12px
             }
 
             .topbar {
-                padding: 0 14px;
-                min-height: 62px
+                padding: 0 14px
             }
 
             .brand {
-                font-size: 17px;
-                gap: 9px
+                font-size: 17px
             }
 
             .brand-icon {
                 font-size: 25px
             }
 
-            .nav {
-                font-size: 13px;
-                gap: 10px
-            }
-
             .hero {
-                padding: 18px;
-                min-height: 120px
+                padding: 20px
             }
 
             .hero-art {
@@ -511,28 +424,19 @@
             }
 
             .hero p {
-                font-size: 14px
-            }
-
-            .panel {
-                padding: 16px
+                font-size: 15px
             }
 
             .upload-layout {
                 grid-template-columns: 1fr
             }
 
-            .vendor-select,
-            .master-card {
-                margin-left: 0
-            }
-
             .section-heading {
-                align-items: flex-start
+                grid-column: 1
             }
 
-            .section-heading h2 {
-                font-size: 22px
+            .vendor-select {
+                grid-column: 1
             }
 
             .status-row {
@@ -540,21 +444,12 @@
                 flex-wrap: wrap
             }
 
-            .status-icon {
-                width: 50px
-            }
-
-            .status-copy h3 {
-                font-size: 17px
-            }
-
-            .status-copy p {
-                font-size: 13px
+            .status-copy {
+                min-width: 55%
             }
 
             .pill {
-                margin-left: auto;
-                font-size: 12px
+                margin-left: auto
             }
 
             .download-btn {
@@ -562,8 +457,8 @@
                 text-align: center
             }
 
-            .run-area {
-                grid-column: auto
+            .download-panel {
+                align-items: flex-start
             }
         }
     </style>
@@ -579,27 +474,22 @@
             <div class="hero-art">📊　▤</div>
             <div>
                 <h1>Flask Web Application</h1>
-                <p>Select a vendor, upload SAP and vendor files, run the pipeline and download the Excel report.</p>
+                <p>Select a vendor, upload SAP and vendor Excel files, run processing and download the report.</p>
             </div>
         </section>
         <section class="panel">
-            <div class="section-heading">
-                <div class="step-num">1</div>
-                <div>
-                    <h2>Upload Files</h2>
-                    <p>First select the vendor, then upload the SAP data and matching vendor file.</p>
-                </div>
-            </div>
-            <div class="vendor-select"><label for="vendor-select">Select Vendor</label><select id="vendor-select">{% for
-                    vendor in vendors %}<option value="{{ vendor.value }}">{{ vendor.label }}</option>{% endfor
-                    %}</select></div>
-            <div class="master-card" id="master-card" {% if product_master_exists %}style="display:none" {% endif %}>
-                <p><strong>Common reference file required:</strong> Product Master (CM).xlsx was not found in the
-                    project's master folder. Upload it here once for this run.</p><label class="master-pick"
-                    for="product-master-file">Choose Product Master Excel</label><input id="product-master-file"
-                    type="file" accept=".xlsx,.xls"><span class="master-name" id="master-name">No file selected</span>
-            </div>
             <div class="upload-layout">
+                <div class="section-heading">
+                    <div class="step-num">1</div>
+                    <div>
+                        <h2>Upload Files</h2>
+                        <p>Select the vendor and upload the SAP data file and vendor file(s).</p>
+                    </div>
+                </div>
+                <div class="vendor-select"><label for="vendor-choice">Select Vendor</label><select id="vendor-choice">
+                        <option value="Delhivery">Delhivery</option>
+                        <option value="Century Cargo">Century Cargo Carrier Pvt Ltd</option>
+                    </select></div>
                 <div class="upload-card">
                     <div class="file-head">
                         <div class="file-logo">SAP</div>
@@ -607,21 +497,22 @@
                             <h3>SAP Data File</h3>
                             <p>Upload Excel file (.xlsx, .xls)</p>
                         </div><span class="check" id="sap-check">✓</span>
-                    </div><label class="dropzone" id="sap-drop" for="sap-file"><span class="cloud">☁</span><span
-                            class="drop-text">Drag &amp; drop file here<br>or <span class="browse">Browse
-                                File</span></span></label><input id="sap-file" type="file" accept=".xlsx,.xls">
+                    </div><label class="dropzone" id="sap-drop" for="sap-file"><span class="cloud">☁</span><span>Drag
+                            &amp; drop SAP file here<br>or <span class="browse">Browse File</span></span></label><input
+                        id="sap-file" type="file" accept=".xlsx,.xls">
                     <p class="file-name" id="sap-name"></p>
                 </div>
                 <div class="upload-card">
                     <div class="file-head">
-                        <div class="file-logo" id="vendor-logo">◈</div>
+                        <div class="file-logo">🚚</div>
                         <div>
-                            <h3 id="vendor-title">Delhivery File</h3>
-                            <p>Upload Excel file (.xlsx, .xls)</p>
+                            <h3 id="vendor-title">Delhivery File(s)</h3>
+                            <p>Upload Excel file(s) (.xlsx, .xls)</p>
                         </div><span class="check" id="vendor-check">✓</span>
-                    </div><label class="dropzone" id="vendor-drop" for="vendor-file"><span class="cloud">☁</span><span
-                            class="drop-text">Drag &amp; drop file here<br>or <span class="browse">Browse
-                                File</span></span></label><input id="vendor-file" type="file" accept=".xlsx,.xls">
+                    </div><label class="dropzone" id="vendor-drop" for="vendor-file"><span
+                            class="cloud">☁</span><span>Drag &amp; drop vendor file(s)<br>or <span class="browse">Browse
+                                File</span></span></label><input id="vendor-file" type="file" accept=".xlsx,.xls"
+                        multiple>
                     <p class="file-name" id="vendor-name"></p>
                 </div>
                 <div class="run-area"><button class="run-btn" id="run-btn" disabled>▶ &nbsp; Run Pipeline</button>
@@ -636,7 +527,7 @@
             <div class="status-icon">⚙</div>
             <div class="status-copy">
                 <h3>Processing Pipeline</h3>
-                <p id="processing-text">Select a vendor and upload both files to get started.</p>
+                <p id="processing-text">Select vendor and upload both files to get started.</p>
             </div>
             <div class="spinner" id="spinner"></div><span class="pill" id="processing-pill">● Waiting</span>
         </section>
@@ -655,21 +546,19 @@
             <div class="status-icon" style="background:#c9f1d7;color:#0759a6">▤</div>
             <div class="status-copy">
                 <h3>Download Excel Report</h3>
-                <p>Get your final file with processed SAP and vendor data.</p>
+                <p>Get your final processed Excel file.</p>
             </div><a class="download-btn" id="download-btn" href="/download">⇩ &nbsp; Download Excel Report</a>
         </section>
     </main>
     <script>
-        const files = { sap: null, vendor: null, master: null }; const $ = id => document.getElementById(id); let uploaded = false;
-        function showMessage(msg, type = 'info') { const box = $('message'); box.textContent = msg; box.className = 'message' + (msg ? ' show ' + type : '') }
-        function validExcel(file) { return file && /\.(xlsx|xls)$/i.test(file.name) }
-        function updateReady() { const ready = !!(files.sap && files.vendor); $('run-btn').disabled = !ready; $('processing-text').textContent = ready ? 'Both files selected. Click Run Pipeline.' : 'Please upload both SAP and vendor files.'; if (ready) { $('processing-pill').textContent = '● Ready'; $('processing-pill').className = 'pill' } }
-        function setFile(type, file) { if (!file) return; if (!validExcel(file)) { showMessage('Please select an Excel file (.xlsx or .xls).', 'error'); return } files[type] = file; $(type + '-name').textContent = 'Selected: ' + file.name; $(type + '-check').classList.add('active'); uploaded = false; $('download-btn').classList.remove('enabled'); updateReady(); showMessage('File selected. Upload the files before running the pipeline.', 'info') }
-        ['sap', 'vendor'].forEach(type => { $(type + '-file').addEventListener('change', e => setFile(type, e.target.files[0])); const zone = $(type + '-drop');['dragenter', 'dragover'].forEach(evt => zone.addEventListener(evt, e => { e.preventDefault(); zone.classList.add('drag') }));['dragleave', 'drop'].forEach(evt => zone.addEventListener(evt, e => { e.preventDefault(); zone.classList.remove('drag') })); zone.addEventListener('drop', e => setFile(type, e.dataTransfer.files[0])) });
-        $('product-master-file').addEventListener('change', e => { files.master = e.target.files[0] || null; $('master-name').textContent = files.master ? 'Selected: ' + files.master.name : 'No file selected'; if (files.master && !validExcel(files.master)) { files.master = null; showMessage('Product Master must be an Excel file.', 'error') } });
-        $('vendor-select').addEventListener('change', () => { const label = $('vendor-select').selectedOptions[0].textContent; $('vendor-title').textContent = label + ' File'; $('vendor-name').textContent = ''; files.vendor = null; $('vendor-file').value = ''; $('vendor-check').classList.remove('active'); uploaded = false; $('download-btn').classList.remove('enabled'); updateReady(); showMessage('Vendor changed to ' + label + '. Select the matching vendor file.', 'info') });
-        async function upload() { const form = new FormData(); form.append('vendor_name', $('vendor-select').value); form.append('sap_file', files.sap); form.append('vendor_file', files.vendor); if (files.master) form.append('product_master_file', files.master); const response = await fetch('/upload', { method: 'POST', body: form }); const data = await response.json(); if (!response.ok) throw Object.assign(new Error(data.message || 'Upload failed'), { data }); uploaded = !!data.success; return data }
-        $('run-btn').addEventListener('click', async () => { if (!files.sap || !files.vendor) return; const btn = $('run-btn'); btn.disabled = true; btn.textContent = 'Uploading...'; $('download-btn').classList.remove('enabled'); $('completed-pill').textContent = '● Pending'; $('completed-pill').className = 'pill'; $('processing-pill').textContent = '● Uploading'; $('spinner').style.display = 'block'; $('processing-text').textContent = 'Uploading files and preparing the selected vendor pipeline...'; showMessage('', 'info'); try { await upload(); btn.textContent = 'Processing...'; $('processing-pill').textContent = '● In Progress'; $('processing-text').textContent = 'Your ' + $('vendor-select').selectedOptions[0].textContent + ' pipeline is running. Please wait...'; const response = await fetch('/run', { method: 'POST' }); const data = await response.json(); if (!response.ok) throw new Error(data.message || 'Pipeline failed'); $('processing-text').textContent = data.output_filename || 'Pipeline completed.'; $('processing-pill').textContent = '● Completed'; $('processing-pill').className = 'pill success'; $('completed-text').textContent = data.message; $('completed-pill').textContent = '✓ Completed'; $('completed-pill').className = 'pill success'; $('download-btn').classList.add('enabled'); showMessage(data.message + ' Report: ' + data.output_filename, 'success') } catch (err) { $('processing-pill').textContent = '● Failed'; $('processing-pill').className = 'pill error'; $('processing-text').textContent = 'Pipeline could not be completed.'; $('completed-text').textContent = err.message; $('completed-pill').textContent = '● Failed'; $('completed-pill').className = 'pill error'; showMessage(err.message, 'error') } finally { $('spinner').style.display = 'none'; btn.textContent = '▶  Run Pipeline'; btn.disabled = !(files.sap && files.vendor) } });
+        const state = { sap: null, vendors: [] }; const $ = id => document.getElementById(id);
+        function showMessage(text, error = false) { const el = $('message'); el.textContent = text; el.className = 'message' + (text ? ' show ' + (error ? 'error' : 'info') : ''); }
+        function updateReady() { const ready = !!state.sap && state.vendors.length > 0; $('run-btn').disabled = !ready; $('processing-text').textContent = ready ? 'Files are ready. Click Run Pipeline.' : 'Please select a vendor and upload SAP and vendor files.'; $('processing-pill').textContent = ready ? '● Ready' : '● Waiting'; }
+        function setFile(type, files) { if (!files || !files.length) return; const valid = [...files].filter(f => ['xlsx', 'xls'].includes(f.name.toLowerCase().split('.').pop())); if (valid.length !== files.length) { showMessage('Please select only Excel files (.xlsx or .xls).', true); return; } if (type === 'sap') { state.sap = files[0]; $('sap-name').textContent = 'Selected: ' + state.sap.name; $('sap-check').textContent = '✓'; } else { state.vendors = valid; $('vendor-name').textContent = 'Selected: ' + valid.map(f => f.name).join(', '); $('vendor-check').textContent = '✓'; } updateReady(); showMessage(); }
+        $('sap-file').addEventListener('change', e => setFile('sap', e.target.files)); $('vendor-file').addEventListener('change', e => setFile('vendor', e.target.files));
+        [['sap', 'sap-drop'], ['vendor', 'vendor-drop']].forEach(([type, id]) => { const zone = $(id);['dragenter', 'dragover'].forEach(evt => zone.addEventListener(evt, e => { e.preventDefault(); zone.classList.add('drag') }));['dragleave', 'drop'].forEach(evt => zone.addEventListener(evt, e => { e.preventDefault(); zone.classList.remove('drag') })); zone.addEventListener('drop', e => setFile(type, e.dataTransfer.files)); });
+        $('vendor-choice').addEventListener('change', () => { state.vendors = []; $('vendor-file').value = ''; $('vendor-name').textContent = ''; $('vendor-check').textContent = '✓'; $('vendor-title').textContent = $('vendor-choice').value === 'Delhivery' ? 'Delhivery File(s)' : 'Century Cargo File(s)'; $('download-btn').classList.remove('enabled'); updateReady(); showMessage('Vendor changed. Please select the matching vendor file(s).'); });
+        $('run-btn').addEventListener('click', async () => { if (!state.sap || !state.vendors.length) return; const btn = $('run-btn'); btn.disabled = true; btn.textContent = 'Processing...'; $('spinner').classList.add('show'); $('processing-pill').textContent = '● In Progress'; $('processing-text').textContent = 'Data is being processed. Please wait...'; $('completed-pill').textContent = '● Pending'; $('completed-text').textContent = 'Waiting for pipeline completion...'; $('download-btn').classList.remove('enabled'); showMessage('Uploading files and starting the ETL pipeline...'); try { const form = new FormData(); form.append('vendor_name', $('vendor-choice').value); form.append('sap_file', state.sap); state.vendors.forEach(f => form.append('vendor_file', f)); let response = await fetch('/upload', { method: 'POST', body: form }); let data = await response.json(); if (!response.ok || !data.success) throw new Error(data.message || 'Upload failed'); response = await fetch('/run', { method: 'POST' }); data = await response.json(); if (!response.ok || !data.success) throw new Error(data.message || 'Pipeline failed'); $('processing-text').textContent = 'All processing steps completed successfully.'; $('processing-pill').textContent = '● Completed'; $('processing-pill').className = 'pill success'; $('completed-text').textContent = 'Your data has been processed successfully!'; $('completed-pill').textContent = '● Completed'; $('completed-pill').className = 'pill success'; $('download-btn').classList.add('enabled'); showMessage(data.message); } catch (err) { $('processing-text').textContent = err.message; $('processing-pill').textContent = '● Error'; $('processing-pill').className = 'pill error'; $('completed-text').textContent = 'Processing could not be completed.'; $('completed-pill').textContent = '● Failed'; $('completed-pill').className = 'pill error'; showMessage(err.message, true); } finally { $('spinner').classList.remove('show'); btn.disabled = !(state.sap && state.vendors.length); btn.textContent = '▶  Run Pipeline'; } });
     </script>
 </body>
 

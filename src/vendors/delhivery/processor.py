@@ -120,7 +120,7 @@ class DelhiveryProcessor(BaseVendorProcessor):
 
         self.logger.info("Rate calculation completed")
 
-        # 5. ODA and charge checks
+        # 5. ODA and charge checks , Waybill Check , Handling Charge Check
         vendor_df = self.oda_processor.process(
             vendor_df
         )

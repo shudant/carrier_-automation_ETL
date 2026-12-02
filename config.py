@@ -14,8 +14,9 @@ LOG_DIR = BASE_DIR / "logs"
 
 SAP_UPLOAD_DIR = UPLOAD_DIR / "SAP_Data"
 VENDOR_UPLOAD_DIR = UPLOAD_DIR / "Vendor_Data"
-
+# ----------------------------------------
 # Delhivery constants
+# -----------------------------------------
 DELHIVERY_DIR = (
     BASE_DIR / "src" / "vendors" / "delhivery"
 )
@@ -30,6 +31,15 @@ DELHIVERY_FORMAT_FILE = (
 
 DELHIVERY_ODA_FILE = (
     DELHIVERY_REQUIREMENTS / "ODA DELHIVERY (DELHIVERY).xlsx"
+)
+# ----------------------------------------
+# Century Cargo constants
+# -----------------------------------------
+CENTURY_DIR = (
+    BASE_DIR / "src" / "vendors" / "century_cargo"
+)
+CENTURY_FORMAT_FILE = (
+    CENTURY_DIR / "requirements" / "format.xlsx"
 )
 
 # Create application directories
