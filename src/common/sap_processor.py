@@ -32,9 +32,13 @@ class SAPProcessor:
 
         # Read SAP file
         sap_df = pd.read_excel(self.sap_file)
+        sap_df.columns = [
+            str(column).strip()
+            for column in sap_df.columns
+            ]
 
         # Validate columns
-        required = self.GROUP_COLUMNS + ["    Mat Qty"]
+        required = self.GROUP_COLUMNS + ["Mat Qty"]
 
         missing = [
             col for col in required
@@ -49,7 +53,7 @@ class SAPProcessor:
             sap_df.groupby(
                 self.GROUP_COLUMNS,
                 dropna=False
-            )["    Mat Qty"]
+            )["Mat Qty"]
             .sum()
             .reset_index()
         )
@@ -94,7 +98,7 @@ class SAPProcessor:
 
         # WT * Q
         sap_pivot["WT*Q"] = (
-            sap_pivot["    Mat Qty"]
+            sap_pivot["Mat Qty"]
             * sap_pivot["Carl WT"]
         )
 

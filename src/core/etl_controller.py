@@ -14,6 +14,7 @@ from src.common.sap_processor import SAPProcessor
 from src.common.output_writer import OutputWriter
 from src.vendors.delhivery import DelhiveryProcessor, DelhiveryMerger
 from src.vendors.century_cargo import CenturyCargoProcessor, CenturyCargoMerger
+from src.vendors.AR_logistics import ARLogisticsProcessor,ARLogisticsMerger 
 from src.utils.logger import ETLLogger
 
 
@@ -33,11 +34,18 @@ class ETLController:
             return self._run_delhivery(sap_file, vendor_files)
         if vendor_key in {"century_cargo"}:
             return self._run_century_cargo(sap_file, vendor_files)
+        if vendor_key == "ar_logistics":
+            return self._run_ar_logistics(sap_file, vendor_files)
         raise ValueError(f"Unsupported vendor selected: {vendor_name}")
 
+##################################################################################################
     # -------------------------------------
     # Vendor Factory
     # -------------------------------------
+
+#------------------------------------------------------# 
+##################### DELHIVERY #########################
+#------------------------------------------------------#
 
     def _run_delhivery(self, sap_file, vendor_files):
         if not PRODUCT_MASTER_FILE.exists():
@@ -59,6 +67,10 @@ class ETLController:
         ).process(vendor_files)
         final_df = DelhiveryMerger().merge(sap_df, vendor_df)
         return self.output_writer.save(final_df)
+    
+#-----------------------------------------------------------# 
+##################### century_cargo #########################
+#-----------------------------------------------------------#
 
     def _run_century_cargo(self, sap_file, vendor_files):
         if not CENTURY_FORMAT_FILE.exists():
@@ -71,4 +83,30 @@ class ETLController:
 
         vendor_df = CenturyCargoProcessor(CENTURY_FORMAT_FILE).process(vendor_files)
         final_df = CenturyCargoMerger().merge(sap_df, vendor_df)
+        return self.output_writer.save(final_df)
+
+#-----------------------------------------------------------# 
+##################### AR_logistics #########################
+#-----------------------------------------------------------#
+
+    def _run_ar_logistics(self, sap_file, vendor_files):
+
+        if not PRODUCT_MASTER_FILE.exists():
+            raise FileNotFoundError(
+                f"Product Master not found: {PRODUCT_MASTER_FILE}"
+        )
+
+        product_master = ProductMaster(PRODUCT_MASTER_FILE).load()
+
+        sap_df = SAPProcessor(
+            sap_file,
+            product_master
+        ).run()
+
+        vendor_df = ARLogisticsProcessor().process(vendor_files)
+
+        final_df = ARLogisticsMerger().merge(
+            sap_df,
+            vendor_df
+        )
         return self.output_writer.save(final_df)

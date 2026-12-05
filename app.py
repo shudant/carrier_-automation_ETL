@@ -32,7 +32,12 @@ def index():
 @app.post("/upload")
 def upload_files():
     vendor_name = (request.form.get("vendor_name") or "").strip()
-    if vendor_name not in {"Delhivery", "Century Cargo"}:
+    if vendor_name not in {
+        "Delhivery",
+        "Century Cargo",
+        "AR Logistics"
+        }:
+        
         return jsonify(success=False, message="Please select a supported vendor."), 400
 
     sap = request.files.get("sap_file")
